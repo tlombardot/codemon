@@ -2,17 +2,24 @@ package navigation;
 
 public class Building {
     private static final String ELF = "🧝";
+    private static final char UP_SIGNAL = '(';
+    private static final char DOWN_SIGNAL = ')';
+    private static final int UP_NORMAL = 1;
+    private static final int UP_ELF = -2;
+    private static final int DOWN_NORMAL = -1;
+    private static final int DOWN_ELF = 3;
 
     public static int whichFloor(String signalStream) {
         boolean hasElf = signalStream.contains(ELF);
         int floor = 0;
+        int upFloor = hasElf ? UP_ELF : UP_NORMAL;
+        int downFloor = hasElf ? DOWN_ELF : DOWN_NORMAL;
 
-        for (int i = 0; i < signalStream.length(); i++) {
-            char c = signalStream.charAt(i);
-            if (c == '(') {
-                floor += hasElf ? -2 : 1;
-            } else if (c == ')') {
-                floor += hasElf ? 3 : -1;
+        for (char signal : signalStream.toCharArray()) {
+            if (signal == UP_SIGNAL) {
+                floor += upFloor;
+            } else if (signal == DOWN_SIGNAL) {
+                floor += downFloor;
             }
         }
 
