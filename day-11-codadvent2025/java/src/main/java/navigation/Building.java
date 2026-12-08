@@ -11,18 +11,21 @@ public class Building {
 
     public static int whichFloor(String signalStream) {
         boolean hasElf = signalStream.contains(ELF);
-        int floor = 0;
         int upFloor = hasElf ? UP_ELF : UP_NORMAL;
         int downFloor = hasElf ? DOWN_ELF : DOWN_NORMAL;
 
-        for (char signal : signalStream.toCharArray()) {
-            if (signal == UP_SIGNAL) {
-                floor += upFloor;
-            } else if (signal == DOWN_SIGNAL) {
-                floor += downFloor;
-            }
-        }
+        return signalStream.chars()
+                .map(signal -> stepFor(signal, upFloor, downFloor))
+                .sum();
 
-        return floor;
+    }
+    
+    private static int stepFor(int signal, int upFloor, int downFloor) {
+        if (signal == UP_SIGNAL) {
+            return upFloor;
+        } else if (signal == DOWN_SIGNAL) {
+            return downFloor;
+        }
+        return 0;
     }
 }
