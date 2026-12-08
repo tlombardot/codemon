@@ -1,0 +1,11 @@
+# Build outputs
+target/
+build/
+*.class
+*.o
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
